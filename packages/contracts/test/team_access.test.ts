@@ -1,11 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleTeamAccess } from "../../../supabase/functions/team-access/handler.ts";
-import { setupTokenFromLink } from "../../../apps/web/src/auth-links.ts";
+import { authCallbackFragment, setupTokenFromLink } from "../../../apps/web/src/auth-links.ts";
 import { teamSignupEmail } from "../../../apps/web/src/team-signup.ts";
 const user = "11111111-1111-4111-8111-111111111111", workspace = "22222222-2222-4222-8222-222222222222";
 const request = (body: unknown) => new Request("https://scout.test", { method: "POST", headers: { authorization: "Bearer valid-user", "x-workspace-id": workspace }, body: JSON.stringify(body) });
 const input = { op: "invite", email: "colleague@example.com", role: "analyst", request_id: workspace };
+
+test("email callbacks expose auth parameters before the SDK initializes", () => {
+  for (const type of ["signup", "recovery"]) {
+    const params = `access_token=test-access&refresh_token=test-refresh&type=${type}`;
+    for (const route of ["desk", "set-password", "join"]) {
+      const result = authCallbackFragment(`#/${route}#${params}`);
+      const parsed = new URLSearchParams(result.slice(1));
+      assert.equal(parsed.get("access_token"), "test-access");
+      assert.equal(parsed.get("type"), type);
+    }
+    assert.equal(authCallbackFragment(`#${params}`), `#${params}`);
+  }
+  assert.equal(authCallbackFragment("#/join?token_hash=unchanged"), "#/join?token_hash=unchanged");
+});
 
 test("company signup accepts only exact 247VC work email addresses", () => {
   assert.equal(teamSignupEmail("  Analyst@247VC.IN "), "analyst@247vc.in");

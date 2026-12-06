@@ -53,7 +53,7 @@ function SignIn({ recover }: { recover: () => void }) {
 function JoinTeam({ back }: { back: () => void }) {
   const action = useAction();
   const [email, setEmail] = useState<string | null>(null);
-  const redirect = new URL("/#/desk", location.origin).href;
+  const redirect = new URL("/", location.origin).href;
   if (email) return <div className="auth-form" role="status">
     <div className="auth-invite-note"><Mail size={19} aria-hidden="true" /><p><strong>Check your email.</strong><span>Open the confirmation email sent to {email}, then sign in to Scout.</span></p></div>
     <Feedback {...action} />
@@ -80,7 +80,7 @@ function JoinTeam({ back }: { back: () => void }) {
 function Recover({ back }: { back: () => void }) {
   const action = useAction();
   return <form className="auth-form" onSubmit={event => { event.preventDefault(); const email = String(new FormData(event.currentTarget).get("email")).trim();
-    void action.run(async () => { const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL("/#/set-password", location.origin).href }); if (error) throw error; }, "If this address has a Scout account, check its inbox for a recovery link."); }}>
+    void action.run(async () => { const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL("/", location.origin).href }); if (error) throw error; }, "If this address has a Scout account, check its inbox for a recovery link."); }}>
     <label>Work email<input name="email" required type="email" autoComplete="username" maxLength={254} placeholder="you@247vc.in" /></label>
     <Feedback {...action} /><ActionButton className="primary wide" disabled={action.busy || !configured}>{action.busy ? "Requesting…" : "Send recovery link"}<ArrowUpRight size={17} /></ActionButton>
     <button type="button" className="auth-text-button" onClick={back}>Back to sign in</button>

@@ -1,4 +1,10 @@
 export type SetupToken = { token: string; type: "invite" | "recovery" };
+// Previously issued links can contain a route followed by GoTrue's auth fragment.
+// Put that fragment where the SDK expects it before it initializes.
+export function authCallbackFragment(hash: string): string {
+  const legacy = /^#\/(?:desk|set-password|join)#(access_token=[^#]+)$/.exec(hash);
+  return legacy ? `#${legacy[1]}` : hash;
+}
 export function setupTokenFromLink(value: string): SetupToken | null {
   try {
     const url = new URL(value, "https://scout.invalid");

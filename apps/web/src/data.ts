@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { authCallbackFragment } from "./auth-links";
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const publicKey = (
@@ -7,6 +8,10 @@ const publicKey = (
   import.meta.env.VITE_SUPABASE_ANON_KEY
 )?.trim();
 export const configured = Boolean(url && publicKey);
+const callbackFragment = authCallbackFragment(location.hash);
+if (callbackFragment !== location.hash) {
+  history.replaceState(null, "", location.pathname + location.search + callbackFragment);
+}
 // Supabase consumes the auth fragment while initializing. Retain only the flow type.
 export const passwordLink = (() => {
   const fragment = new URLSearchParams(location.hash.slice(1));
