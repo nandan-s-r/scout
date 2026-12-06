@@ -1,0 +1,19 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Reservation must be positive.",
+  "data": {
+    "op": "reserve_usage",
+    "schema_version": "1.0",
+    "job_id": "00000000-0000-4000-8000-000000000003",
+    "lease_id": "00000000-0000-4000-8000-000000000004",
+    "fence": 3,
+    "attempt_id": "00000000-0000-4000-8000-000000000020",
+    "provider": "http",
+    "resources": [
+      {
+        "resource": "page_fetch",
+        "units": 0
+      }
+    ]
+  }
+}

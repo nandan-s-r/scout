@@ -1,0 +1,17 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Same idempotency_key, DIFFERENT output_hash: HTTP 409, nothing committed. (HTTP 409)",
+  "data": {
+    "ok": false,
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "cancel_requested": false,
+    "error": {
+      "code": "idempotency_conflict",
+      "safe_message": "Key reused with different output_hash.",
+      "retryable": false,
+      "retry_after_seconds": null,
+      "request_id": "req_fixture"
+    }
+  }
+}

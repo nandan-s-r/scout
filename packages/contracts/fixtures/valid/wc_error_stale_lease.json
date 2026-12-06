@@ -1,0 +1,17 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Expired lease / old fence: HTTP 409; stop work, do not retry this lease. (HTTP 409)",
+  "data": {
+    "ok": false,
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "cancel_requested": false,
+    "error": {
+      "code": "stale_lease",
+      "safe_message": "Lease expired or superseded.",
+      "retryable": false,
+      "retry_after_seconds": null,
+      "request_id": "req_fixture"
+    }
+  }
+}

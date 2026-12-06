@@ -1,0 +1,30 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Persist the first discovery plan for a leased job.",
+  "data": {
+    "op": "discovery_plan",
+    "schema_version": "1.0",
+    "job_id": "00000000-0000-4000-8000-000000000003",
+    "lease_id": "00000000-0000-4000-8000-000000000004",
+    "fence": 3,
+    "plan": {
+      "version": 1,
+      "topic": "optical interconnects",
+      "phrases": [
+        "optical links"
+      ],
+      "source_targets": [
+        {
+          "source_id": "example_cohort",
+          "config_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "evidence_questions": [
+        "What prototype was demonstrated?"
+      ],
+      "vocabulary_version": "v1",
+      "page_limit": 6,
+      "search_limit": 2
+    }
+  }
+}

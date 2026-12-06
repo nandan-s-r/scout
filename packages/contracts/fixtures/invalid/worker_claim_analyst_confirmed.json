@@ -1,0 +1,30 @@
+{
+  "schema": "claim.schema.json",
+  "description": "Workers may never set analyst_confirmed.",
+  "data": {
+    "claim_key": "c1",
+    "subject_type": "company",
+    "subject_ref": "00000000-0000-4000-8000-000000000005",
+    "field_path": "product.description",
+    "value": {
+      "kind": "text",
+      "text": "silicon photonics transceivers"
+    },
+    "valid_from": null,
+    "event_date": null,
+    "status": "analyst_confirmed",
+    "source_role": "independent",
+    "origin_family": null,
+    "extractor_version": "incubator_parser@0.1.0",
+    "model_version": null,
+    "prompt_version": null,
+    "support": [
+      {
+        "snapshot_id": "00000000-0000-4000-8000-000000000006",
+        "quote": "silicon photonics transceivers",
+        "start_offset": 25,
+        "end_offset": 55
+      }
+    ]
+  }
+}

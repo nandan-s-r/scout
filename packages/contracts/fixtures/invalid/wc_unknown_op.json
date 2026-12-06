@@ -1,0 +1,8 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Unknown ops rejected.",
+  "data": {
+    "op": "drop_table",
+    "schema_version": "1.0"
+  }
+}

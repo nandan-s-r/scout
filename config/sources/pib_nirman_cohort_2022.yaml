@@ -1,0 +1,26 @@
+id: pib_nirman_cohort_2022
+url: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1885923&lang=2&reg=48
+domains: [www.pib.gov.in]
+allowed_paths: [/PressReleaseIframePage.aspx]
+family: incubator
+access_method: http_text
+parser_version: "1"
+published_at: "2022-12-23T12:07:00+05:30"
+terms_notes: >-
+  Source: Press Information Bureau, Ministry of Science & Technology, 23 December 2022,
+  SIIC IIT Kanpur NIRMAN first cohort. Keep only the startup names in PIB's cohort table,
+  acknowledge PIB with the release URL, and exclude third-party material.
+  https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6
+  https://www.pib.gov.in/content/3603_2_TermsConditions.aspx?lang=1&reg=6
+  Reviewed 2026-11-30. /robots.txt returned the site's unavailable-page HTML, with no crawler directives.
+  Single exact release, one GET per day, no linked resources.
+terms_decision: allowed
+robots_decision: allowed
+permitted_retention: listing_fields_only
+fetch_interval_seconds: 86400
+requests_per_minute: 1
+max_pages: 1
+last_attempt: null
+last_success: null
+error_state: null
+enabled: true

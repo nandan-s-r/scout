@@ -1,0 +1,20 @@
+{
+  "schema": "research_request.schema.json",
+  "description": "Plan sec 7 example.",
+  "data": {
+    "schema_version": "1.0",
+    "request_type": "live_discovery",
+    "query": "photonics optical interconnects",
+    "sector": "photonics",
+    "subtheme": "optical interconnects",
+    "stages": [
+      "pre-seed",
+      "seed",
+      "pre-Series A"
+    ],
+    "depth": "quick_screen",
+    "target_results": 25,
+    "mandate_version": "server-selected-current-version",
+    "idempotency_key": "00000000-0000-4000-8000-000000000008"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@scout/integration",
+  "private": true,
+  "type": "module",
+  "description": "Local stand-in for the worker-control Edge Function: same handler, RPCs called over pg instead of PostgREST.",
+  "scripts": {
+    "serve": "node --experimental-strip-types worker_control_local.ts"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "pg": "8.16.3"
+  }
+}

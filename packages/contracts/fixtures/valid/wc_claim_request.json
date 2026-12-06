@@ -1,0 +1,12 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Worker asks for work.",
+  "data": {
+    "op": "claim",
+    "schema_version": "1.0",
+    "worker_version": "0.1.0",
+    "capabilities": [
+      "http_text"
+    ]
+  }
+}

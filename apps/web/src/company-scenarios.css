@@ -1,0 +1,29 @@
+.scenario-form,
+.scenario-form fieldset,
+.scenario-form section {
+  min-width: 0;
+}
+
+.scenario-form fieldset {
+  display: grid;
+  gap: 12px;
+}
+
+.scenario-form fieldset p {
+  margin: 0;
+}
+
+.scenario-form fieldset fieldset {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+.scenario-form fieldset fieldset legend {
+  padding-right: 8px;
+  margin-bottom: 0;
+}
+
+.scenario-form fieldset button {
+  justify-self: start;
+}

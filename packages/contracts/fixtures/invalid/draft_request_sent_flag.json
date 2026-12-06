@@ -1,0 +1,15 @@
+{
+  "schema": "draft.schema.json",
+  "description": "No send capability exists.",
+  "data": {
+    "schema_version": "1.0",
+    "recipient_person_id": "00000000-0000-4000-8000-000000000040",
+    "goal": "Intro call please",
+    "evidence_claim_ids": [
+      "00000000-0000-4000-8000-000000000031"
+    ],
+    "format": "email",
+    "idempotency_key": "00000000-0000-4000-8000-000000000041",
+    "send": true
+  }
+}

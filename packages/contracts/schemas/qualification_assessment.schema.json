@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/qualification_assessment.schema.json",
+  "title": "Qualification assessment v1.0",
+  "description": "Separate dimensions, four states each, with evidence and timestamp. No composite verdict (plan sec 10).",
+  "$defs": {
+    "dimension_result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "reasons", "evidence_claim_keys"],
+      "properties": {
+        "state": { "$ref": "common.schema.json#/$defs/rule_state" },
+        "reasons": { "type": "array", "items": { "type": "string", "maxLength": 300 }, "minItems": 1 },
+        "evidence_claim_keys": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject_ref", "mandate_version_id", "research_as_of", "assessed_at", "rules_version", "dimensions"],
+  "properties": {
+    "subject_ref": { "type": "string", "maxLength": 200 },
+    "mandate_version_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "research_as_of": { "$ref": "common.schema.json#/$defs/date" },
+    "assessed_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "rules_version": { "type": "string", "maxLength": 50 },
+    "dimensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["company_identity", "india_base", "incorporation_age", "current_stage", "subtheme_relevance", "product_startup"],
+      "properties": {
+        "company_identity": { "$ref": "#/$defs/dimension_result" },
+        "india_base": { "$ref": "#/$defs/dimension_result" },
+        "incorporation_age": { "$ref": "#/$defs/dimension_result" },
+        "current_stage": { "$ref": "#/$defs/dimension_result" },
+        "subtheme_relevance": { "$ref": "#/$defs/dimension_result" },
+        "product_startup": { "$ref": "#/$defs/dimension_result" }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "license": "MIT + Commons Clause License Condition v1.0",
+  "files": [
+    {
+      "path": "src/ts-default/Backgrounds/Aurora/Aurora.tsx",
+      "blob": "ca0866aac8700711789cb4b71e7af1a5aa57febd"
+    },
+    {
+      "path": "src/ts-default/TextAnimations/BlurText/BlurText.tsx",
+      "blob": "2099b10bcfe5f64f61b62a73d8474acaf7a6f362"
+    },
+    {
+      "path": "src/ts-default/TextAnimations/CountUp/CountUp.tsx",
+      "blob": "ed97cfae9d4741d0944712b196749bd08395de53"
+    },
+    {
+      "path": "src/ts-default/Components/SpotlightCard/SpotlightCard.tsx",
+      "blob": "1a2b2fdb2a8627fa3551af987a6a9b4600ab27d1"
+    }
+  ],
+  "modifications": [
+    "BlurText uses span instead of p so it can sit inside Scout's h1.",
+    "Aurora does not schedule another frame under system reduced motion and reacts to preference changes.",
+    "SpotlightCard accepts disabled to detach pointer listeners while retaining form state when Scout motion is paused."
+  ]
+}

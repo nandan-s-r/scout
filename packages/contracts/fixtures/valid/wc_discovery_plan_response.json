@@ -1,0 +1,40 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Return the original plan on every accepted retry.",
+  "data": {
+    "ok": true,
+    "op": "discovery_plan",
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "lease_expires_at": "2026-11-28T10:05:00Z",
+    "cancel_requested": false,
+    "budgets": {
+      "run_searches_remaining": 4,
+      "run_pages_remaining": 17,
+      "run_seconds_remaining": 1020,
+      "month_searches_remaining": 880
+    },
+    "result": {
+      "kind": "discovery_plan",
+      "plan": {
+        "version": 1,
+        "topic": "optical interconnects",
+        "phrases": [
+          "optical links"
+        ],
+        "source_targets": [
+          {
+            "source_id": "example_cohort",
+            "config_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "evidence_questions": [
+          "What prototype was demonstrated?"
+        ],
+        "vocabulary_version": "v1",
+        "page_limit": 6,
+        "search_limit": 2
+      }
+    }
+  }
+}

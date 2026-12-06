@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/common.schema.json",
+  "title": "Scout common definitions v1.0",
+  "$defs": {
+    "uuid": { "type": "string", "format": "uuid", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "schema_version": { "const": "1.0" },
+    "decimal_string": { "type": "string", "pattern": "^-?\\d+(\\.\\d+)?$", "description": "Money/quantities as decimal strings, never binary floats (plan sec 11)." },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "stage": { "enum": ["pre-seed", "seed", "pre-Series A"] },
+    "depth": { "enum": ["quick_screen", "researched_profile", "deep_diligence"] },
+    "rule_state": { "enum": ["pass", "fail", "unknown", "review"], "description": "unknown = evidence missing; review = conflict or human judgement needed (plan sec 10)." },
+    "subject_type": { "enum": ["company", "legal_entity", "person", "company_person_role", "funding_event"] },
+    "source_family": { "enum": ["incubator", "company_site", "investor_site", "funding_publisher", "grant_programme", "legal_registry", "research_ip", "developer", "founder_provided", "search_result"] },
+    "error_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "safe_message", "retryable", "request_id"],
+      "properties": {
+        "code": { "enum": ["invalid_contract", "invalid_credential", "forbidden", "stale_lease", "idempotency_conflict", "payload_too_large", "quota_exceeded", "rate_limited", "unavailable", "cancelled", "not_found"] },
+        "safe_message": { "type": "string", "maxLength": 500 },
+        "retryable": { "type": "boolean" },
+        "retry_after_seconds": { "type": ["integer", "null"], "minimum": 0 },
+        "request_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "field_errors": { "type": "array", "items": { "type": "object", "required": ["path", "message"], "additionalProperties": false, "properties": { "path": { "type": "string" }, "message": { "type": "string" } } } }
+      }
+    }
+  }
+}

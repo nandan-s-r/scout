@@ -1,0 +1,37 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Response to the first commit was lost; worker retried same idempotency_key + same output_hash -> original result, replayed=true. HTTP 200.",
+  "data": {
+    "ok": true,
+    "op": "commit_batch",
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "lease_expires_at": "2026-11-28T10:05:00Z",
+    "cancel_requested": false,
+    "budgets": {
+      "run_searches_remaining": 4,
+      "run_pages_remaining": 17,
+      "run_seconds_remaining": 1020,
+      "month_searches_remaining": 880
+    },
+    "result": {
+      "kind": "commit_batch",
+      "commit_id": "00000000-0000-4000-8000-000000000030",
+      "replayed": true,
+      "accepted_claims": [
+        {
+          "claim_key": "c1",
+          "claim_id": "00000000-0000-4000-8000-000000000031"
+        },
+        {
+          "claim_key": "c2",
+          "claim_id": "00000000-0000-4000-8000-000000000032"
+        }
+      ],
+      "rejected_claims": [],
+      "snapshot_ids": [
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    }
+  }
+}

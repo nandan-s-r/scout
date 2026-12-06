@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/source_snapshot.schema.json",
+  "title": "Source snapshot (one real fetch observation) v1.0",
+  "description": "Each real fetch is its own row even if content_hash repeats; bodies dedup by hash. A cache read never gets a new retrieved_at (plan sec 11).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "source_id",
+    "canonical_url",
+    "final_url",
+    "fetch_status",
+    "retrieved_at",
+    "source_family",
+    "parser_version"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Registry source ID, e.g. fsid_iisc_incubatees."
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "final_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "fetch_status": {
+      "enum": [
+        "ok",
+        "blocked",
+        "captcha",
+        "login_required",
+        "consent_wall",
+        "not_found",
+        "http_error",
+        "timeout",
+        "too_large",
+        "disallowed_by_policy",
+        "network_error"
+      ]
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "content_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "content_hash": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "byte_length": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 3145728
+    },
+    "extracted_chars": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 120000
+    },
+    "retrieved_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "published_at": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_family": {
+      "$ref": "common.schema.json#/$defs/source_family"
+    },
+    "parser_version": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "from_cache": {
+      "type": "boolean",
+      "default": false
+    },
+    "excerpt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "extraction_status": {
+      "enum": [
+        "extracted",
+        "no_usable_text",
+        "not_extracted"
+      ],
+      "default": "not_extracted",
+      "description": "Separate from fetch_status: a 200 response can still yield no usable text (Codex request 2026-11-28). Never infer missing text."
+    }
+  }
+}

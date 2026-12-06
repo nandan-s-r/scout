@@ -1,0 +1,136 @@
+SCOUT RELEASE STATUS
+30 November 2026
+
+Working environment
+  Local Supabase Auth, PostgREST, Edge Runtime and Postgres, a Vite production
+  build and an outbound Python 3.12 worker. The private repo contains an
+  operator-run setup, a Cloudflare Pages build and a Windows worker launcher.
+  README.md is the local entry point. docs/operations.md covers hosted setup.
+
+Analyst workflow
+  Invite-only sign-in and workspace membership. Topic requests and stored
+  searches. Source policy, observations, queue progress and cancellations.
+  Discovery enqueues bounded company screens. Promotion reuses the research
+  cycle. Assessments retain six dimensions, including unknowns and disputes.
+  Analysts can request an explicit subtheme. A fenced worker freezes the
+  matching phrases, source priorities, evidence questions and available run
+  limits in Postgres. Replacement workers read the original plan.
+  Profile promotions retain their assessment scope and private visibility.
+  Reviewed-qualified status requires a researched profile and current,
+  evidence-linked passes. Company and founder profiles link claims to sources.
+  Analysts can link company aliases with cited evidence and undo a link.
+  Cross-record qualification returns to review when its identity link is lost.
+  Company profiles show sourced funding events. Founder profiles support
+  cited professional timelines and contacts.
+  Analysts can enter cited evidence, maintain private notes and tasks, record
+  versioned decisions, review technical evidence and maintain shortlists.
+  CSV, profile and private draft downloads check authorization at download time.
+  Draft creation, revision, review, copying and export are available. Disputing
+  a cited claim returns its reviewed draft to review.
+
+Privacy, budgets and durability
+  Browser sessions read under RLS. Mutations verify the user and recheck active
+  membership in Postgres. Worker tokens are independently scoped and revocable.
+  Tests cover same-workspace privacy, outsider access, revocation of an existing
+  JWT, private export ownership, fenced leases, idempotent batches, source
+  refresh intervals, concurrent quota reservations, uncertainty after a call,
+  waiting and cancellation. Source bodies and decision text stay out of the
+  static build. Approved free-account configuration and quotas gate optional
+  search and model calls. Source registry entries record access decisions.
+  Encrypted export and restore are exercised against disposable databases.
+
+Evidence from the public internet
+  The dated C-DOT Samarth release yielded all five named Stage-II selections
+  and 20 excerpt-grounded claims. The worker consumed one HTTP GET and
+  completed five child screens. Those records support selection in the named
+  programme. All five abstained on investment qualification. National Startup
+  Awards and SIIC NIRMAN release checks are recorded in worker/HANDOFF.md and
+  the repository history. Direct FSID and SIIC sites retain their individual
+  source policies. See docs/live-source-benchmark.md for the bounded sample,
+  labels, reproducible evaluation and coverage denominators.
+
+Verification scope
+  The browser harness builds production assets, starts a loopback web server,
+  provisions a synthetic workspace, executes the Python worker and uses a real
+  browser against Auth, Edge and PostgREST. The seven-account access test also
+  checks a nonmember and anonymous access. Authored HTML and recorded provider
+  responses make the fixture runs repeatable. Those fixtures do not contribute
+  to live-source or analyst-accuracy measurements. The Windows x86-64 Python
+  3.12 dependency resolution dry run succeeded with locked binary packages.
+
+  The stored-search release passed 208 worker tests on Linux and on Windows
+  x64 CPython 3.12.10 under Wine 11. Its Windows binaries performed loopback
+  HTTP, persisted an observation in SQLite and completed a fixture job.
+  Chromium ran analyst workflows at 360x740, 390x844 and 1280x720. Searching
+  the existing local pilot for telecom returned all five cohort companies with
+  the source field "Telecom and ICT sector" and its PIB citation.
+  Stored search can match company name or a supported product, technology or
+  sector field. It checks citation retention and job visibility.
+
+  The subtheme and pilot-access release passed 204 worker tests, 54 Node
+  contract and handler tests, 64 database tests, six benchmark tests and ten
+  production browser workflows. Two Chromium sessions exercised invitation,
+  password recovery and membership. Encrypted recovery preserved a worker's
+  frozen source plan alongside the original evidence and job lineage.
+  Separate integration runs verified seven-account access, provider transport
+  simulations, source discovery and child screening, manual evidence, and
+  encrypted restore with a corrupt-archive retry and old-token rejection.
+  The live five-company workspace also rendered in the production preview.
+  Its weekly report showed six unreviewed decisions per candidate and zero
+  currently reviewed-qualified companies.
+
+Current evidence and operations release
+  A workspace source reservation now precedes each registered public GET. Two
+  workers with separate credentials and empty local caches received one page
+  between them. Encrypted restoration retained the publisher's next fetch time.
+  Dossier JSON and benchmark freezes page through all visible claims and retry
+  when data changes. Chromium downloaded 405 unique authored claims after a
+  change during pagination. Private evidence scope also applies when a citation
+  is used for a shared founder, identity, technical review, decision or draft.
+  Authored demonstration workspaces display a persistent Demo notice.
+
+  After the visibility changes, two directory requests timed out at eight
+  seconds on a local fixture of 2,000 companies and 8,000 facts. With the
+  search fix, production Chromium displayed the five matches in 358ms. The
+  search request took 187ms and the workspace-wide qualified count took 281ms
+  in that run. The rollback-only scale regression is tests/integration/directory-scale.sql.
+
+  The release passed 209 worker tests on Linux and on Windows CPython under
+  Wine, 81 database tests, 54 contract and handler tests, eight benchmark
+  tests, 15 general browser workflows and the separate 405-claim browser test.
+  The populated local pilot retained its five C-DOT companies and 20 claims.
+  The Huebits evidence download contained four claims. The weekly operations
+  CSV for 30 November reported five companies in review, zero qualified and
+  zero outside mandate. Six of 30 dimensions had cited evidence after the
+  Huebits follow-up. The earlier frozen benchmark still reflects its own date.
+
+Private company workbench
+  Each company now has a Workbench for author-private investment memos and
+  priced-equity scenarios. An analyst can link a memo section to a specific
+  claim, read a previous revision and download it. The evidence appendix
+  rechecks visibility, retention and source content whenever it is opened.
+  Financial assumptions are stored separately from claims. A two-round
+  authored example returned 14% exit ownership, 700 gross proceeds on
+  250 invested, 2.8x gross MOIC and 100% dated annual IRR.
+
+  The combined release passed 112 database tests, 55 contract and handler
+  tests, 17 general browser workflows and a separate concurrent Auth/Edge
+  memo test. Chromium exercised stale edits in both workbench tools.
+  Encrypted recovery preserved both revisions of each tool and their
+  author-only access. An existing local stack briefly restarted with its
+  volumes intact to register the new memo endpoint.
+
+Pilot evidence still required
+  The selected hosted Supabase project, Cloudflare Pages target, first admin,
+  seven approved participants, first team-selected subtheme, and an attended
+  real Windows laptop run. A chosen search/model account needs its actual
+  no-charge limits and allowed use checked before live provider testing.
+  Independent dated human labels are needed for investment precision, false
+  merges, unsupported financial claims, bounded recall and weekly qualified
+  throughput. Synthetic account sessions and retrieved candidate counts do
+  not establish a remote human pilot or those quality metrics.
+
+Release scope
+  See docs/scout-plan.txt sections 3, 20 and 21 and Appendix D. The later
+  pipeline, sector diligence and continuous-monitoring workflows require
+  separate delivery and evaluation. Scout's outreach workflow ends at a draft.

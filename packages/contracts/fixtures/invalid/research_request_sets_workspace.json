@@ -1,0 +1,12 @@
+{
+  "schema": "research_request.schema.json",
+  "description": "Client cannot pick workspace.",
+  "data": {
+    "schema_version": "1.0",
+    "request_type": "live_discovery",
+    "query": "photonics",
+    "depth": "quick_screen",
+    "idempotency_key": "00000000-0000-4000-8000-000000000008",
+    "workspace_id": "00000000-0000-4000-8000-000000000001"
+  }
+}

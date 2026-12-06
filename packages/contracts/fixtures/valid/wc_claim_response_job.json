@@ -1,0 +1,59 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Job leased for 5 min; heartbeat every 60 s.",
+  "data": {
+    "ok": true,
+    "op": "claim",
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "lease_expires_at": "2026-11-28T10:05:00Z",
+    "cancel_requested": false,
+    "budgets": {
+      "run_searches_remaining": 4,
+      "run_pages_remaining": 17,
+      "run_seconds_remaining": 1020,
+      "month_searches_remaining": 880
+    },
+    "result": {
+      "kind": "claim",
+      "job": {
+        "lease_id": "00000000-0000-4000-8000-000000000004",
+        "fence": 3,
+        "job": {
+          "job_id": "00000000-0000-4000-8000-000000000003",
+          "parent_job_id": null,
+          "kind": "company_research",
+          "state": "leased",
+          "workspace_id": "00000000-0000-4000-8000-000000000001",
+          "request_id": "00000000-0000-4000-8000-000000000002",
+          "company_id": "00000000-0000-4000-8000-000000000005",
+          "research_cycle_id": "00000000-0000-4000-8000-000000000009",
+          "depth": "quick_screen",
+          "query": "photonics optical interconnects",
+          "sector": "photonics",
+          "subtheme": "optical interconnects",
+          "stages": [
+            "pre-seed",
+            "seed"
+          ],
+          "mandate": {
+            "mandate_version_id": "00000000-0000-4000-8000-000000000007",
+            "geography": "IN",
+            "max_incorporation_age_years": 10,
+            "research_as_of": "2026-11-28"
+          },
+          "limits": {
+            "max_searches": 2,
+            "max_pages": 6,
+            "max_active_seconds": 360,
+            "max_fetch_bytes": 3145728,
+            "max_extracted_chars": 120000,
+            "fetch_timeout_seconds": 20,
+            "max_redirects": 3
+          },
+          "completed_steps": []
+        }
+      }
+    }
+  }
+}

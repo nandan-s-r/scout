@@ -1,0 +1,32 @@
+[project]
+name = "scout-worker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "trafilatura>=2,<3",
+    "lxml>=5",
+    "pydantic>=2.10,<3",
+    "PyYAML>=6,<7",
+    "httpx>=0.27,<1",
+    "pycurl>=7.45,<8",
+    "dnspython>=2.6,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-socket>=0.7,<1"]
+
+[project.scripts]
+scout-worker = "scout_worker.cli:main"
+
+[project.optional-dependencies]
+literature = [
+    "paper-qa==2026.8.12",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--disable-socket"

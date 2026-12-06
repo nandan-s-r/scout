@@ -1,0 +1,18 @@
+id: siic_iit_kanpur
+url: https://siicincubator.com/startups
+domains: [siicincubator.com]
+allowed_paths: [/startups]
+family: incubator
+access_method: http_text
+parser_version: "1"
+terms_notes: Robots, terms, rate and retention review pending.
+terms_decision: unresolved
+robots_decision: unresolved
+permitted_retention: unresolved
+fetch_interval_seconds: 86400
+requests_per_minute: 1
+max_pages: 1
+last_attempt: null
+last_success: null
+error_state: null
+enabled: false

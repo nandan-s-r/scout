@@ -1,0 +1,12 @@
+{
+  "schema": "research_request.schema.json",
+  "description": "Continue a company assessment using its saved research request.",
+  "data": {
+    "schema_version": "1.0",
+    "idempotency_key": "00000000-0000-4000-8000-000000000008",
+    "request_type": "company_research",
+    "depth": "researched_profile",
+    "company_id": "00000000-0000-4000-8000-000000000001",
+    "continuation_assessment_id": "00000000-0000-4000-8000-000000000002"
+  }
+}

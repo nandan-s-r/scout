@@ -1,0 +1,31 @@
+{
+  "schema": "claim.schema.json",
+  "description": "Money must be a decimal string.",
+  "data": {
+    "claim_key": "c2",
+    "subject_type": "funding_event",
+    "subject_ref": "tmp:funding_event:1",
+    "field_path": "amount",
+    "value": {
+      "kind": "money",
+      "amount": 25000000.0,
+      "currency": "INR"
+    },
+    "valid_from": null,
+    "event_date": "2025-03-01",
+    "status": "candidate",
+    "source_role": "independent",
+    "origin_family": null,
+    "extractor_version": "incubator_parser@0.1.0",
+    "model_version": null,
+    "prompt_version": null,
+    "support": [
+      {
+        "snapshot_id": "00000000-0000-4000-8000-000000000006",
+        "quote": "Rs 2.5 crore",
+        "start_offset": 120,
+        "end_offset": 132
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/worker_control.schema.json",
+  "title": "worker-control endpoint request/response v1.0",
+  "description": "POST /functions/v1/worker-control. Auth: header 'Authorization: Bearer <scout worker token>' (scoped to ONE workspace; never the Supabase service-role key). Worker identity is derived from the token, never from the body. Max body 256 KiB (413 otherwise). HTTP codes: 200 ok, 400 invalid_contract, 401 invalid_credential, 403 forbidden, 409 stale_lease|idempotency_conflict, 413 payload_too_large, 429 quota_exceeded|rate_limited, 503 unavailable.",
+  "$defs": {
+    "lease_fields": {
+      "type": "object",
+      "required": ["job_id", "lease_id", "fence"],
+      "properties": {
+        "job_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "lease_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "fence": { "type": "integer", "minimum": 1, "description": "Fencing generation returned by claim; a stale fence gets 409 stale_lease." }
+      }
+    },
+    "usage_receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attempt_id", "provider", "resource", "units", "outcome"],
+      "properties": {
+        "attempt_id": { "$ref": "common.schema.json#/$defs/uuid", "description": "One per real provider call, including each retry." },
+        "provider": { "type": "string", "maxLength": 50 },
+        "resource": { "enum": ["search_call", "model_call", "page_fetch", "input_tokens", "output_tokens", "total_tokens", "browser_seconds"] },
+        "units": { "type": "integer", "minimum": 0 },
+        "source_not_before": {"$ref":"common.schema.json#/$defs/timestamp"},
+        "retry_after_seconds": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+        "provider_request_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9_.:-]+$" },
+        "outcome": { "enum": ["charged", "not_charged", "unknown"], "description": "unknown keeps the conservative reservation until reconciled." }
+      }
+    },
+    "source_policy_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id","origin","family","terms","robots","retention","readiness","interval_seconds"],
+      "properties": {
+        "id": {"type":"string","maxLength":100,"pattern":"^[a-z][a-z0-9_]*$"},
+        "origin": {"type":"string","maxLength":260,"pattern":"^(?:https?://[a-z0-9.-]+)?$"},
+        "family": {"allOf":[{"$ref":"common.schema.json#/$defs/source_family"},{"not":{"const":"founder_provided"}}]},
+        "terms": {"enum":["allowed","denied","unresolved"]},
+        "robots": {"enum":["allowed","denied","unresolved"]},
+        "retention": {"enum":["listing_fields_only","metadata_only","body_allowed","unresolved"]},
+        "readiness": {"enum":["ready","disabled","retention_restricted","missing_parser"]},
+        "interval_seconds": {"type":"integer","minimum":1,"maximum":2147483647}
+      }
+    },
+    "claim_req": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "schema_version", "worker_version"],
+      "properties": {
+        "op": { "const": "claim" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "source_catalog": {"type":"array","maxItems":256,"items":{"$ref":"#/$defs/source_policy_summary"}},
+        "worker_version": { "type": "string", "maxLength": 50 },
+        "capabilities": { "type": "array", "items": { "enum": ["http_text", "browser"] }, "uniqueItems": true }
+      }
+    },
+    "heartbeat_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op", "schema_version"],
+      "properties": {
+        "op": { "const": "heartbeat" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "progress": { "type": "object", "additionalProperties": false, "properties": { "current_step_key": { "type": ["string", "null"] }, "pages_fetched": { "type": "integer", "minimum": 0 }, "searches_used": { "type": "integer", "minimum": 0 }, "message": { "type": ["string", "null"], "maxLength": 200 } } }
+      }
+    },
+    "reserve_usage_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op","schema_version","attempt_id","provider","resources"],
+      "properties": {
+        "op": {"const":"reserve_usage"}, "schema_version":{"$ref":"common.schema.json#/$defs/schema_version"},
+        "attempt_id":{"$ref":"common.schema.json#/$defs/uuid"}, "provider":{"type":"string","minLength":1,"maxLength":50},
+        "source_id":{"type":"string","maxLength":100,"pattern":"^[a-z][a-z0-9_]*$"},
+        "resources":{"type":"array","minItems":1,"maxItems":6,"items":{
+          "type":"object","additionalProperties":false,"required":["resource","units"],"properties":{
+            "resource":{"$ref":"#/$defs/usage_receipt/properties/resource"},
+            "units":{"type":"integer","minimum":1,"maximum":2147483647}
+          }
+        }}
+      }
+    },
+    "plan_text": {"type":"string","minLength":1,"maxLength":300},
+    "discovery_plan": {
+      "type":"object","additionalProperties":false,
+      "required":["version","topic","phrases","source_targets","evidence_questions","vocabulary_version","page_limit","search_limit"],
+      "properties":{
+        "version":{"const":1},
+        "topic":{"type":"string","maxLength":300},
+        "phrases":{"type":"array","maxItems":32,"items":{"$ref":"#/$defs/plan_text"}},
+        "source_targets":{"type":"array","maxItems":100,"items":{
+          "type":"object","additionalProperties":false,"required":["source_id","config_hash"],
+          "properties":{"source_id":{"type":"string","maxLength":100,"pattern":"^[a-z][a-z0-9_]*$"},
+                        "config_hash":{"$ref":"common.schema.json#/$defs/sha256"}}
+        }},
+        "evidence_questions":{"type":"array","maxItems":8,"items":{"$ref":"#/$defs/plan_text"}},
+        "vocabulary_version":{"type":"string","minLength":1,"maxLength":50},
+        "page_limit":{"type":"integer","minimum":0,"maximum":2147483647},
+        "search_limit":{"type":"integer","minimum":0,"maximum":2147483647}
+      }
+    },
+    "discovery_plan_req":{
+      "allOf":[{"$ref":"#/$defs/lease_fields"}],"type":"object","unevaluatedProperties":false,
+      "required":["op","schema_version"],
+      "properties":{"op":{"const":"discovery_plan"},"schema_version":{"$ref":"common.schema.json#/$defs/schema_version"},
+                    "plan":{"oneOf":[{"$ref":"#/$defs/discovery_plan"},{"type":"null"}]}}
+    },
+    "checkpoint_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op", "schema_version", "step"],
+      "properties": {
+        "op": { "const": "checkpoint" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "step": { "$ref": "job.schema.json#/$defs/step" }
+      }
+    },
+    "commit_batch_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op", "schema_version", "idempotency_key", "step_key", "snapshots", "candidate_claims", "usage_receipts", "output_hash"],
+      "properties": {
+        "op": { "const": "commit_batch" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "idempotency_key": { "$ref": "common.schema.json#/$defs/uuid" },
+        "step_key": { "type": "string" },
+        "snapshots": { "type": "array", "maxItems": 20, "items": { "$ref": "source_snapshot.schema.json" } },
+        "snapshot_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/uuid" }, "description": "Previously committed snapshots this batch cites." },
+        "candidate_claims": { "type": "array", "maxItems": 50, "items": { "$ref": "claim.schema.json" } },
+        "qualification_assessments": { "type": "array", "maxItems": 25, "items": { "$ref": "qualification_assessment.schema.json" } },
+        "usage_receipts": { "type": "array", "items": { "$ref": "#/$defs/usage_receipt" } },
+        "output_hash": { "$ref": "common.schema.json#/$defs/sha256", "description": "sha256 of the canonical JSON (sorted keys, no whitespace) of snapshots+candidate_claims+qualification_assessments." }
+      }
+    },
+    "complete_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op", "schema_version", "outcome"],
+      "properties": {
+        "op": { "const": "complete" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "outcome": { "enum": ["completed", "partial"] },
+        "summary": { "type": ["string", "null"], "maxLength": 1000 },
+        "missing_work": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "description": "Required when outcome = partial." }
+      }
+    },
+    "fail_req": {
+      "allOf": [{ "$ref": "#/$defs/lease_fields" }],
+      "type": "object", "unevaluatedProperties": false,
+      "required": ["op", "schema_version", "error_code", "safe_message", "retryable"],
+      "properties": {
+        "op": { "const": "fail" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "error_code": { "type": "string", "maxLength": 50 },
+        "safe_message": { "type": "string", "maxLength": 500 },
+        "retryable": { "type": "boolean" }
+      }
+    },
+    "request": {
+      "oneOf": [
+        { "$ref": "#/$defs/claim_req" }, { "$ref": "#/$defs/reserve_usage_req" }, { "$ref": "#/$defs/heartbeat_req" }, { "$ref": "#/$defs/discovery_plan_req" }, { "$ref": "#/$defs/checkpoint_req" },
+        { "$ref": "#/$defs/commit_batch_req" }, { "$ref": "#/$defs/complete_req" }, { "$ref": "#/$defs/fail_req" }
+      ]
+    },
+    "budgets": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_searches_remaining", "run_pages_remaining", "run_seconds_remaining", "month_searches_remaining"],
+      "properties": {
+        "run_searches_remaining": { "type": "integer" },
+        "run_pages_remaining": { "type": "integer" },
+        "run_seconds_remaining": { "type": "integer" },
+        "month_searches_remaining": { "type": "integer" }
+      }
+    },
+    "ok_response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ok", "op", "request_id", "server_time", "cancel_requested", "result"],
+      "properties": {
+        "ok": { "const": true },
+        "op": { "enum": ["claim", "heartbeat", "reserve_usage", "discovery_plan", "checkpoint", "commit_batch", "complete", "fail"] },
+        "request_id": { "type": "string" },
+        "server_time": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "lease_expires_at": { "oneOf": [{ "$ref": "common.schema.json#/$defs/timestamp" }, { "type": "null" }] },
+        "cancel_requested": { "type": "boolean", "description": "When true the worker must stop, commit nothing further except fail/complete(partial). Once acknowledged the server rejects further commit_batch with 409 'cancelled'." },
+        "budgets": { "oneOf": [{ "$ref": "#/$defs/budgets" }, { "type": "null" }] },
+        "result": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["kind", "job"], "properties": { "kind": { "const": "claim" }, "job": { "oneOf": [{ "type": "null", "description": "Empty queue." }, { "type": "object", "required": ["lease_id", "fence", "job"], "additionalProperties": false, "properties": { "lease_id": { "$ref": "common.schema.json#/$defs/uuid" }, "fence": { "type": "integer", "minimum": 1 }, "job": { "$ref": "job.schema.json" } } }] }, "poll_after_seconds": { "type": "integer", "minimum": 1 } } },
+            { "type": "object", "additionalProperties": false, "required": ["kind"], "properties": { "kind": { "enum": ["heartbeat", "checkpoint", "complete", "fail"] } } },
+            {"type":"object","additionalProperties":false,"required":["kind","plan"],"properties":{
+              "kind":{"const":"discovery_plan"},"plan":{"oneOf":[{"type":"null"},{"$ref":"#/$defs/discovery_plan"}]}}},
+            { "type":"object","additionalProperties":false,"required":["kind","decision"],"properties":{"kind":{"const":"reserve_usage"},"decision":{"enum":["granted","run_limit","already_attempted","waiting_quota","source_cooldown","source_unavailable"]},"retry_at":{"$ref":"common.schema.json#/$defs/timestamp"}} },
+            { "type": "object", "additionalProperties": false, "required": ["kind", "commit_id", "replayed", "accepted_claims", "rejected_claims", "snapshot_ids"], "properties": { "kind": { "const": "commit_batch" }, "commit_id": { "$ref": "common.schema.json#/$defs/uuid" }, "replayed": { "type": "boolean", "description": "true when the same idempotency_key + same output_hash was already committed; the original result is returned." }, "accepted_claims": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["claim_key", "claim_id"], "properties": { "claim_key": { "type": "string" }, "claim_id": { "$ref": "common.schema.json#/$defs/uuid" } } } }, "rejected_claims": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["claim_key", "code", "message"], "properties": { "claim_key": { "type": "string" }, "code": { "enum": ["quote_not_in_snapshot", "unknown_subject", "forbidden_status", "invalid_value"] }, "message": { "type": "string" } } } }, "snapshot_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/uuid" } } } }
+          ]
+        }
+      }
+    },
+    "error_response": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ok", "request_id", "server_time", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "request_id": { "type": "string" },
+        "server_time": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "cancel_requested": { "type": "boolean" },
+        "error": { "$ref": "common.schema.json#/$defs/error_envelope" }
+      }
+    },
+    "response": { "oneOf": [{ "$ref": "#/$defs/ok_response" }, { "$ref": "#/$defs/error_response" }] }
+  }
+}

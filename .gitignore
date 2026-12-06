@@ -1,0 +1,10 @@
+.scout-local/
+.tools/
+__pycache__/
+*.pyc
+.ruff_cache/
+.vercel/
+.env
+.env.*
+!.env.example
+!.env.*.example

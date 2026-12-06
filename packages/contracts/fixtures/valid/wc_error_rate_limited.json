@@ -1,0 +1,17 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "HTTP 429 with Retry-After. (HTTP 429)",
+  "data": {
+    "ok": false,
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "cancel_requested": false,
+    "error": {
+      "code": "rate_limited",
+      "safe_message": "Slow down.",
+      "retryable": true,
+      "retry_after_seconds": 30,
+      "request_id": "req_fixture"
+    }
+  }
+}

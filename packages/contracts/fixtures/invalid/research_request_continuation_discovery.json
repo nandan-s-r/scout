@@ -1,0 +1,12 @@
+{
+  "schema": "research_request.schema.json",
+  "description": "A company assessment cannot be promoted as live discovery.",
+  "data": {
+    "schema_version": "1.0",
+    "idempotency_key": "00000000-0000-4000-8000-000000000008",
+    "request_type": "live_discovery",
+    "depth": "researched_profile",
+    "company_id": "00000000-0000-4000-8000-000000000001",
+    "continuation_assessment_id": "00000000-0000-4000-8000-000000000002"
+  }
+}

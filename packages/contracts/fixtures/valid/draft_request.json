@@ -1,0 +1,18 @@
+{
+  "schema": "draft.schema.json",
+  "description": "Sender missing -> saved as needs_context draft.",
+  "data": {
+    "schema_version": "1.0",
+    "recipient_person_id": "00000000-0000-4000-8000-000000000040",
+    "goal": "Ask for a 20-minute technical intro on their transceiver work",
+    "evidence_claim_ids": [
+      "00000000-0000-4000-8000-000000000031"
+    ],
+    "relationship_context": null,
+    "format": "email",
+    "sender_profile_id": null,
+    "tone": null,
+    "max_words": 150,
+    "idempotency_key": "00000000-0000-4000-8000-000000000041"
+  }
+}

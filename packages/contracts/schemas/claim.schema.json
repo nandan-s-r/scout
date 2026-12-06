@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/claim.schema.json",
+  "title": "Candidate claim (worker -> commit_batch) v1.0",
+  "description": "Workers may only submit candidate/schema_validated/excerpt_grounded. analyst_confirmed, reviewed_by and field selections are human-only and rejected from workers (plan sec 11).",
+  "$defs": {
+    "claim_status": { "enum": ["candidate", "schema_validated", "excerpt_grounded", "disputed", "rejected", "analyst_confirmed"] },
+    "worker_claim_status": { "enum": ["candidate", "schema_validated", "excerpt_grounded"] },
+    "support": {
+      "type": "object", "additionalProperties": false,
+      "required": ["snapshot_id", "quote", "start_offset", "end_offset"],
+      "properties": {
+        "snapshot_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "quote": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "start_offset": { "type": "integer", "minimum": 0 },
+        "end_offset": { "type": "integer", "minimum": 1 },
+        "normalisation": { "const": "collapse_whitespace_v1", "default": "collapse_whitespace_v1" }
+      }
+    },
+    "value": {
+      "description": "Typed value. Money uses decimal strings + currency; dates are ISO; unknown is explicit with a reason.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["kind", "text"], "properties": { "kind": { "const": "text" }, "text": { "type": "string", "maxLength": 2000 } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "date", "precision"], "properties": { "kind": { "const": "date" }, "date": { "$ref": "common.schema.json#/$defs/date" }, "precision": { "enum": ["day", "month", "year"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "amount", "currency"], "properties": { "kind": { "const": "money" }, "amount": { "$ref": "common.schema.json#/$defs/decimal_string" }, "currency": { "$ref": "common.schema.json#/$defs/currency" }, "original_text": { "type": "string", "maxLength": 200 }, "instrument": { "enum": ["equity", "debt", "convertible", "grant", "unknown"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "number"], "properties": { "kind": { "const": "number" }, "number": { "$ref": "common.schema.json#/$defs/decimal_string" }, "unit": { "type": ["string", "null"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "bool"], "properties": { "kind": { "const": "boolean" }, "bool": { "type": "boolean" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "url"], "properties": { "kind": { "const": "url" }, "url": { "type": "string", "format": "uri" } } },
+        { "type": "object", "additionalProperties": false, "required": ["kind", "reason"], "properties": { "kind": { "const": "unknown" }, "reason": { "type": "string", "minLength": 3, "maxLength": 500 } } }
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_key", "subject_type", "subject_ref", "field_path", "value", "status", "source_role", "extractor_version", "support"],
+  "properties": {
+    "claim_key": { "type": "string", "maxLength": 200, "description": "Deterministic key within a batch for idempotent replay." },
+    "subject_type": { "$ref": "common.schema.json#/$defs/subject_type" },
+    "subject_ref": { "type": "string", "maxLength": 200, "description": "Existing UUID or a batch-local temp ref like 'tmp:company:1'." },
+    "field_path": { "type": "string", "pattern": "^[a-z_]+(\\.[a-z_]+)*$", "maxLength": 100 },
+    "value": { "$ref": "#/$defs/value" },
+    "valid_from": { "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+    "event_date": { "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+    "status": { "$ref": "#/$defs/worker_claim_status" },
+    "source_role": { "enum": ["first_party", "independent", "syndicated", "official_record", "unknown"] },
+    "origin_family": { "type": ["string", "null"], "maxLength": 200, "description": "Syndicated copies share an origin family and do not add independent corroboration." },
+    "extractor_version": { "type": "string", "maxLength": 100 },
+    "model_version": { "type": ["string", "null"], "maxLength": 100 },
+    "prompt_version": { "type": ["string", "null"], "maxLength": 100 },
+    "support": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "$ref": "#/$defs/support" } }
+  }
+}

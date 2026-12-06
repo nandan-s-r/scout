@@ -1,0 +1,18 @@
+{
+  "schema": "worker_control.schema.json#/$defs/response",
+  "description": "Empty queue: job null, poll later. HTTP 200.",
+  "data": {
+    "ok": true,
+    "op": "claim",
+    "request_id": "req_fixture",
+    "server_time": "2026-11-28T10:00:00Z",
+    "lease_expires_at": null,
+    "cancel_requested": false,
+    "budgets": null,
+    "result": {
+      "kind": "claim",
+      "job": null,
+      "poll_after_seconds": 30
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Add a name and the phrases an analyst would search for within a listing. Literal free-text topics
+# work without an entry. Priorities reorder registered sources and never grant access to one.
+# Questions are local research instructions. Optional external search uses only an analyst's explicit public keywords.
+version: "2026-11-30.1"
+themes:
+  - name: optical interconnects
+    aliases: [optical interconnect, photonic interconnects, photonic interconnect, co-packaged optics]
+    preferred_sources: [pib_cdot_samarth_cohort_two]
+    preferred_families: [incubator, grant_programme]
+    questions:
+      - Which source identifies an interconnect product and its intended computing or communications use?
+      - Is its reported link performance measured on a device or simulated?
+  - name: deep tech
+    aliases: [deeptech, deep technology]
+    preferred_families: [incubator, grant_programme]
+    questions:
+      - What technical development does the company own, and which evidence demonstrates it?
+  - name: health tech
+    aliases: [healthtech, health technology]
+    preferred_families: [grant_programme, incubator]
+    questions:
+      - Which clinical or operational use case does the company's product address?
+  - name: circular economy
+    aliases: [circular manufacturing, circular materials]
+    preferred_sources: [pib_national_startup_awards_2026]
+    questions:
+      - Which material or waste stream does the company return to productive use?

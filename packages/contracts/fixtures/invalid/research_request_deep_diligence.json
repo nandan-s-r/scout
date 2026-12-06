@@ -1,0 +1,11 @@
+{
+  "schema": "research_request.schema.json",
+  "description": "deep_diligence is R2.",
+  "data": {
+    "schema_version": "1.0",
+    "request_type": "live_discovery",
+    "query": "x ray",
+    "depth": "deep_diligence",
+    "idempotency_key": "00000000-0000-4000-8000-000000000008"
+  }
+}

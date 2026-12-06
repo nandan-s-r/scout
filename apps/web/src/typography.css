@@ -1,0 +1,80 @@
+/* Scout's type system: editorial display, precise interface, quiet data labels. */
+:root {
+  --font-body: "Manrope Variable", "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", serif;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { letter-spacing: -.012em; }
+button, input, textarea, select { font-family: var(--font-body); }
+.brand-product { font-family: var(--font-body); font-weight: 650; letter-spacing: -.065em; }
+.brand-subtitle { font-size: 9px; letter-spacing: .06em; }
+.sidebar nav a { font-size: 12px; font-weight: 500; letter-spacing: -.015em; }
+.sidebar nav a[aria-current] { font-weight: 650; }
+.sidebar-note p { font-weight: 400; line-height: 1.8; }
+.page-header h1, .desk-hero h1, .keys-intro h1,
+.auth-form-heading h1, .auth-manifesto h2, .login-form h1,
+.composer .panel-header h2, .mandate h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -.022em;
+  line-height: 1.06;
+}
+.page-header h1 { font-size: clamp(39px, 4vw, 55px); }
+.desk-hero h1 { font-size: clamp(42px, 4.15vw, 62px); line-height: 1.04; margin-block: 17px 17px; }
+.hero-accent, .keys-intro h1 > span, .auth-manifesto h2 > span:last-child { font-style: italic; }
+.hero-copy > p { font-size: 12px; line-height: 1.85; max-width: 400px; }
+.hero-actions button.primary, .hero-actions > a { font-size: 11px; }
+.keys-intro h1 { font-size: clamp(46px, 4.9vw, 68px); line-height: 1.03; }
+.keys-intro > p { font-size: 13px; line-height: 1.8; }
+.composer .panel-header h2 { font-size: 36px; }
+.mandate h2 { font-size: 31px; }
+.panel-header h2, .provider-card h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.025em; }
+.provider-card h3 { font-size: 19px; line-height: 1.4; }
+.page-header p { font-size: 12px; line-height: 1.8; }
+.auth-form-heading h1 { font-size: clamp(49px, 4.7vw, 71px); line-height: 1.01; letter-spacing: -.025em; margin-block: 18px 21px; }
+.auth-form-heading > p { font-size: 13px; line-height: 1.8; }
+.auth-manifesto h2 { font-size: clamp(44px, 4.5vw, 69px); line-height: 1.04; margin-block: 22px; }
+.auth-manifesto p { font-size: 12px; line-height: 1.9; }
+.auth-form > label, .auth-password-field > label { font-weight: 550; letter-spacing: -.012em; }
+.auth-tabs button { font-weight: 500; letter-spacing: -.012em; }
+.auth-tabs button[aria-selected="true"] { font-weight: 650; }
+.auth-form .wide { font-weight: 600; }
+.auth-helper, .source-note { line-height: 1.8; }
+.desk-metrics .metric-number, .metric strong { font-family: var(--font-body); font-weight: 450; letter-spacing: -.055em; font-variant-numeric: lining-nums tabular-nums; }
+table { font-variant-numeric: lining-nums tabular-nums; }
+th { font-weight: 550; letter-spacing: .075em; }
+td { line-height: 1.65; }
+.mono { letter-spacing: 0; }
+.eyebrow, .nav-section, .hero-kicker, .section-index { letter-spacing: .12em; }
+@media (min-width:1700px) { .desk-hero h1 { font-size: 68px; } }
+@media (max-width:1150px) { .desk-hero h1 { font-size: 47px; } }
+@media (max-width:1050px) and (min-width:761px) {
+  .auth-form-heading h1 { font-size: 55px; }
+  .auth-manifesto h2 { font-size: 45px; }
+}
+@media (max-width:950px) { .desk-hero h1 { font-size: 41px; } }
+@media (max-width:760px) {
+  .page-header h1 { font-size: clamp(38px, 8.8vw, 49px); }
+  .auth-form-heading h1 { font-size: clamp(48px, 12vw, 61px); }
+  .auth-manifesto h2 { font-size: clamp(42px, 10vw, 56px); }
+  .auth-content { padding-block: 14px; }
+  .auth-manifesto { bottom: 13%; }
+}
+@media (max-width:580px) {
+  .desk-hero h1 { font-size: clamp(37px, 10.5vw, 55px); line-height: 1.08; }
+  .hero-copy > p { font-size: 12px; }
+  .composer .panel-header h2 { font-size: 32px; }
+  .keys-intro h1 { font-size: clamp(43px, 11vw, 58px); }
+  .desk-metrics .metric strong { font-size: 26px; }
+}
+@media (max-width:360px) {
+  .auth-form-heading h1 { font-size: 47px; }
+  .auth-manifesto h2 { font-size: 40px; }
+  .keys-intro h1 { font-size: 42px; }
+}

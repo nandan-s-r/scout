@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/research_request.schema.json",
+  "title": "Research request (client -> research-submit) v1.0",
+  "description": "Workspace, author, budget and India/age mandate are derived server-side; clients cannot set them (plan sec 7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_type", "depth", "idempotency_key"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "request_type": { "enum": ["live_discovery", "company_research", "stored_filter"] },
+    "public_search_query": { "type": "string", "minLength": 2, "maxLength": 150, "pattern": "\\S" },
+    "query": { "type": "string", "minLength": 2, "maxLength": 300 },
+    "sector": { "type": ["string", "null"], "maxLength": 100 },
+    "subtheme": { "type": ["string", "null"], "maxLength": 150 },
+    "stages": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/stage" }, "uniqueItems": true, "maxItems": 3 },
+    "depth": { "enum": ["quick_screen", "researched_profile"], "description": "deep_diligence is R2 and cannot be submitted in R1." },
+    "target_results": { "type": "integer", "minimum": 1, "maximum": 50, "default": 25 },
+    "company_id": { "$ref": "common.schema.json#/$defs/uuid", "description": "Required when request_type = company_research." },
+    "continuation_assessment_id": { "$ref": "common.schema.json#/$defs/uuid", "description": "Promote this company assessment, retaining its query, topic and stages when no new topic is supplied." },
+    "mandate_version": { "const": "server-selected-current-version" },
+    "idempotency_key": { "$ref": "common.schema.json#/$defs/uuid" }
+  },
+  "anyOf": [{"required":["query"]},{"required":["continuation_assessment_id"]}],
+  "allOf": [
+    { "if": {"required":["continuation_assessment_id"]}, "then": {"properties":{"request_type":{"const":"company_research"},"depth":{"const":"researched_profile"}}} },
+    { "if": { "properties": { "request_type": { "const": "company_research" } } }, "then": { "required": ["company_id"] } }
+  ]
+}

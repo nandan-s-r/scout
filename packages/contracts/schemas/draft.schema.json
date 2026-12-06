@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/draft.schema.json",
+  "title": "Draft request (client -> draft-request) v1.0",
+  "description": "Draft-only. There is no send action or 'sent' state in R1.1 (plan sec 16).",
+  "$defs": { "draft_state": { "enum": ["requested", "needs_context", "generating", "review_required", "reviewed", "edited", "archived"] } },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "recipient_person_id", "goal", "evidence_claim_ids", "format", "idempotency_key"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "recipient_person_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "goal": { "type": "string", "minLength": 5, "maxLength": 500 },
+    "evidence_claim_ids": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "common.schema.json#/$defs/uuid" } },
+    "relationship_context": { "type": ["string", "null"], "maxLength": 1000, "description": "Only what the analyst explicitly supplies; never inferred." },
+    "format": { "enum": ["email", "linkedin_message", "short_note"] },
+    "sender_profile_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/uuid" }, { "type": "null" }] },
+    "tone": { "type": ["string", "null"], "maxLength": 100 },
+    "max_words": { "type": ["integer", "null"], "minimum": 30, "maximum": 400 },
+    "idempotency_key": { "$ref": "common.schema.json#/$defs/uuid" }
+  }
+}

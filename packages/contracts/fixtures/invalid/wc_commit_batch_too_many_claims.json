@@ -1,0 +1,1426 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Max 50 claims per batch.",
+  "data": {
+    "op": "commit_batch",
+    "schema_version": "1.0",
+    "job_id": "00000000-0000-4000-8000-000000000003",
+    "lease_id": "00000000-0000-4000-8000-000000000004",
+    "fence": 3,
+    "idempotency_key": "00000000-0000-4000-8000-000000000008",
+    "step_key": "company_screen:00000000-0000-4000-8000-000000000005:v1",
+    "snapshots": [
+      {
+        "snapshot_id": "00000000-0000-4000-8000-000000000006",
+        "source_id": "fsid_iisc_incubatees",
+        "canonical_url": "https://example.org/incubatees",
+        "final_url": "https://example.org/incubatees",
+        "fetch_status": "ok",
+        "http_status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "byte_length": 48211,
+        "extracted_chars": 9120,
+        "retrieved_at": "2026-11-28T09:58:12Z",
+        "published_at": null,
+        "source_family": "incubator",
+        "parser_version": "fsid_iisc@0.1.0",
+        "from_cache": false,
+        "excerpt": "Lumen Photonics Pvt Ltd - silicon photonics transceivers, Bengaluru",
+        "extraction_status": "extracted"
+      }
+    ],
+    "candidate_claims": [
+      {
+        "claim_key": "c0",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c1",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c2",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c3",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c4",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c5",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c6",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c7",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c8",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c9",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c10",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c11",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c12",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c13",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c14",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c15",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c16",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c17",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c18",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c19",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c20",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c21",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c22",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c23",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c24",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c25",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c26",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c27",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c28",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c29",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c30",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c31",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c32",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c33",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c34",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c35",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c36",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c37",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c38",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c39",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c40",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c41",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c42",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c43",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c44",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c45",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c46",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c47",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c48",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c49",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      },
+      {
+        "claim_key": "c50",
+        "subject_type": "company",
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "field_path": "product.description",
+        "value": {
+          "kind": "text",
+          "text": "silicon photonics transceivers"
+        },
+        "valid_from": null,
+        "event_date": null,
+        "status": "excerpt_grounded",
+        "source_role": "independent",
+        "origin_family": null,
+        "extractor_version": "incubator_parser@0.1.0",
+        "model_version": null,
+        "prompt_version": null,
+        "support": [
+          {
+            "snapshot_id": "00000000-0000-4000-8000-000000000006",
+            "quote": "silicon photonics transceivers",
+            "start_offset": 25,
+            "end_offset": 55
+          }
+        ]
+      }
+    ],
+    "qualification_assessments": [
+      {
+        "subject_ref": "00000000-0000-4000-8000-000000000005",
+        "mandate_version_id": "00000000-0000-4000-8000-000000000007",
+        "research_as_of": "2026-11-28",
+        "assessed_at": "2026-11-28T10:00:00Z",
+        "rules_version": "rules@0.1.0",
+        "dimensions": {
+          "company_identity": {
+            "state": "review",
+            "reasons": [
+              "domain not yet confirmed"
+            ],
+            "evidence_claim_keys": []
+          },
+          "india_base": {
+            "state": "unknown",
+            "reasons": [
+              "no HQ evidence"
+            ],
+            "evidence_claim_keys": []
+          },
+          "incorporation_age": {
+            "state": "unknown",
+            "reasons": [
+              "no legal incorporation date"
+            ],
+            "evidence_claim_keys": []
+          },
+          "current_stage": {
+            "state": "unknown",
+            "reasons": [
+              "no current stage evidence"
+            ],
+            "evidence_claim_keys": []
+          },
+          "subtheme_relevance": {
+            "state": "pass",
+            "reasons": [
+              "product matches optical interconnects"
+            ],
+            "evidence_claim_keys": []
+          },
+          "product_startup": {
+            "state": "pass",
+            "reasons": [
+              "sells a product"
+            ],
+            "evidence_claim_keys": []
+          }
+        }
+      }
+    ],
+    "snapshot_refs": [],
+    "usage_receipts": [
+      {
+        "attempt_id": "00000000-0000-4000-8000-000000000020",
+        "provider": "http",
+        "resource": "page_fetch",
+        "units": 1,
+        "outcome": "not_charged"
+      }
+    ],
+    "output_hash": "cd5ac5806e569cc2610c15dbd9dec019318a1ed75f60ea0f391dc89b2dc716a9"
+  }
+}

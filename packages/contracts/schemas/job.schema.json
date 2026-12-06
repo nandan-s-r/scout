@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.247vc.internal/contracts/job.schema.json",
+  "title": "Research job + step (as seen by worker) v1.0",
+  "$defs": {
+    "job_state": { "enum": ["queued", "leased", "running", "waiting_quota", "waiting_review", "completed", "partial", "failed", "cancelled"] },
+    "job_kind": { "enum": ["discovery", "company_research", "draft"] },
+    "step_status": { "enum": ["pending", "running", "completed", "failed", "skipped"] },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_searches", "max_pages", "max_active_seconds"],
+      "properties": {
+        "max_searches": { "type": "integer", "minimum": 0 },
+        "max_pages": { "type": "integer", "minimum": 0 },
+        "max_active_seconds": { "type": "integer", "minimum": 0 },
+        "max_fetch_bytes": { "type": "integer", "default": 3145728 },
+        "max_extracted_chars": { "type": "integer", "default": 120000 },
+        "fetch_timeout_seconds": { "type": "integer", "default": 20 },
+        "max_redirects": { "type": "integer", "default": 3 }
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["step_key", "status", "input_hash", "policy_version", "schema_version"],
+      "properties": {
+        "step_key": { "type": "string", "pattern": "^[a-z_]+:[A-Za-z0-9_-]+(:[A-Za-z0-9_.-]+)*:v\\d+$", "examples": ["founder_research:9b0c...:v1"] },
+        "status": { "$ref": "#/$defs/step_status" },
+        "input_hash": { "$ref": "common.schema.json#/$defs/sha256" },
+        "policy_version": { "type": "string" },
+        "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+        "output_hash": { "oneOf": [{ "$ref": "common.schema.json#/$defs/sha256" }, { "type": "null" }] },
+        "output_refs": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/uuid" } }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "kind", "state", "workspace_id", "request_id", "depth", "limits", "completed_steps"],
+  "properties": {
+    "job_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "parent_job_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/uuid" }, { "type": "null" }] },
+    "kind": { "$ref": "#/$defs/job_kind" },
+    "state": { "$ref": "#/$defs/job_state" },
+    "workspace_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "request_id": { "$ref": "common.schema.json#/$defs/uuid" },
+    "company_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/uuid" }, { "type": "null" }] },
+    "research_cycle_id": { "oneOf": [{ "$ref": "common.schema.json#/$defs/uuid" }, { "type": "null" }] },
+    "depth": { "$ref": "common.schema.json#/$defs/depth" },
+    "public_search_query": { "type": "string", "minLength": 2, "maxLength": 150, "pattern": "\\S" },
+    "query": { "type": "string" },
+    "target_results": { "type": "integer", "minimum": 1, "maximum": 50, "default": 25 },
+    "sector": { "type": ["string", "null"] },
+    "subtheme": { "type": ["string", "null"] },
+    "stages": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/stage" } },
+    "mandate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mandate_version_id", "geography", "max_incorporation_age_years", "research_as_of"],
+      "properties": {
+        "mandate_version_id": { "$ref": "common.schema.json#/$defs/uuid" },
+        "geography": { "const": "IN" },
+        "max_incorporation_age_years": { "const": 10 },
+        "research_as_of": { "$ref": "common.schema.json#/$defs/date" }
+      }
+    },
+    "company_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["display_name", "primary_domain", "inputs_as_of", "evidence_truncated", "evidence"],
+      "properties": {
+        "display_name": { "type": "string" },
+        "primary_domain": { "type": ["string", "null"] },
+        "inputs_as_of": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "evidence_truncated": { "type": "boolean" },
+        "evidence": { "type": "array", "maxItems": 50, "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["claim_id", "subject_type", "subject_id", "field_path", "value", "valid_from", "status", "snapshot_id"],
+          "properties": {
+            "topic_sector": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "claim_id": { "$ref": "common.schema.json#/$defs/uuid" },
+            "subject_type": { "enum": ["company", "legal_entity"] },
+            "subject_id": { "$ref": "common.schema.json#/$defs/uuid" },
+            "field_path": { "type": "string" },
+            "value": { "$ref": "claim.schema.json#/$defs/value" },
+            "valid_from": { "oneOf": [{"$ref": "common.schema.json#/$defs/date"}, {"type": "null"}] },
+            "status": { "enum": ["candidate", "schema_validated", "excerpt_grounded", "analyst_confirmed", "disputed"] },
+            "snapshot_id": { "$ref": "common.schema.json#/$defs/uuid" }
+          }
+        } }
+      }
+    },
+    "limits": { "$ref": "#/$defs/limits" },
+    "completed_steps": { "type": "array", "items": { "$ref": "#/$defs/step" }, "description": "Resume boundary: skip a step whose key, input_hash and policy_version still match." }
+  }
+}

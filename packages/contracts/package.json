@@ -1,0 +1,14 @@
+{
+  "name": "@scout/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scout JSON Schema contracts v1.0 + shared fixtures (TS side). Python mirrors live in worker/.",
+  "scripts": {
+    "test": "node --test --experimental-strip-types test/*.test.js test/*.test.ts"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  }
+}

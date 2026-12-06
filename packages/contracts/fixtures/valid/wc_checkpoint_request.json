@@ -1,0 +1,22 @@
+{
+  "schema": "worker_control.schema.json#/$defs/request",
+  "description": "Record a completed step (resume boundary).",
+  "data": {
+    "op": "checkpoint",
+    "schema_version": "1.0",
+    "job_id": "00000000-0000-4000-8000-000000000003",
+    "lease_id": "00000000-0000-4000-8000-000000000004",
+    "fence": 3,
+    "step": {
+      "step_key": "company_screen:00000000-0000-4000-8000-000000000005:v1",
+      "status": "completed",
+      "input_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "policy_version": "policy@0.1.0",
+      "schema_version": "1.0",
+      "output_hash": "cd5ac5806e569cc2610c15dbd9dec019318a1ed75f60ea0f391dc89b2dc716a9",
+      "output_refs": [
+        "00000000-0000-4000-8000-000000000030"
+      ]
+    }
+  }
+}

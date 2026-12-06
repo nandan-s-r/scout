@@ -1,0 +1,23 @@
+{
+  "schema": "source_snapshot.schema.json",
+  "description": "Unknown extraction status.",
+  "data": {
+    "snapshot_id": "00000000-0000-4000-8000-000000000006",
+    "source_id": "fsid_iisc_incubatees",
+    "canonical_url": "https://example.org/incubatees",
+    "final_url": "https://example.org/incubatees",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "byte_length": 48211,
+    "extracted_chars": 9120,
+    "retrieved_at": "2026-11-28T09:58:12Z",
+    "published_at": null,
+    "source_family": "incubator",
+    "parser_version": "fsid_iisc@0.1.0",
+    "from_cache": false,
+    "excerpt": "Lumen Photonics Pvt Ltd - silicon photonics transceivers, Bengaluru",
+    "extraction_status": "guessed"
+  }
+}

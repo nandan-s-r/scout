@@ -1,0 +1,55 @@
+{
+  "schema": "qualification_assessment.schema.json",
+  "description": "Mostly unknown: an honest early screen.",
+  "data": {
+    "subject_ref": "00000000-0000-4000-8000-000000000005",
+    "mandate_version_id": "00000000-0000-4000-8000-000000000007",
+    "research_as_of": "2026-11-28",
+    "assessed_at": "2026-11-28T10:00:00Z",
+    "rules_version": "rules@0.1.0",
+    "dimensions": {
+      "company_identity": {
+        "state": "review",
+        "reasons": [
+          "domain not yet confirmed"
+        ],
+        "evidence_claim_keys": []
+      },
+      "india_base": {
+        "state": "unknown",
+        "reasons": [
+          "no HQ evidence"
+        ],
+        "evidence_claim_keys": []
+      },
+      "incorporation_age": {
+        "state": "unknown",
+        "reasons": [
+          "no legal incorporation date"
+        ],
+        "evidence_claim_keys": []
+      },
+      "current_stage": {
+        "state": "unknown",
+        "reasons": [
+          "no current stage evidence"
+        ],
+        "evidence_claim_keys": []
+      },
+      "subtheme_relevance": {
+        "state": "pass",
+        "reasons": [
+          "product matches optical interconnects"
+        ],
+        "evidence_claim_keys": []
+      },
+      "product_startup": {
+        "state": "pass",
+        "reasons": [
+          "sells a product"
+        ],
+        "evidence_claim_keys": []
+      }
+    }
+  }
+}

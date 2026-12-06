@@ -1,0 +1,27 @@
+id: pib_cdot_samarth_cohort_two
+url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2239370&lang=1&reg=3
+domains: [www.pib.gov.in]
+allowed_paths: [/PressReleasePage.aspx]
+family: incubator
+access_method: http_text
+parser_version: "1"
+published_at: 2026-03-13T09:30:00+05:30
+terms_notes: >-
+  Press Information Bureau, Ministry of Communications, 13 March 2026. Retain only
+  names and programme context for the five listed Samarth Cohort-II Stage-II
+  selections. Credit PIB and link the release. Exclude photos, external materials
+  and quotations from third parties. PIB permits accurate, attributed reuse of its own material.
+  https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=6
+  https://www.pib.gov.in/content/3603_2_TermsConditions.aspx?lang=1&reg=6
+  Reviewed 30 November 2026. /robots.txt returned HTML with no crawler directives.
+  One GET per day to this exact publication, without redirects or linked resources.
+terms_decision: allowed
+robots_decision: allowed
+permitted_retention: listing_fields_only
+fetch_interval_seconds: 86400
+requests_per_minute: 1
+max_pages: 1
+last_attempt: null
+last_success: null
+error_state: null
+enabled: true
