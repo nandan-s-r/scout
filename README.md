@@ -2,9 +2,9 @@
 
 Scout is 247VC’s private research workspace for India-first, early-stage deep-tech scouting. An analyst submits a topic, an outbound Python worker collects from approved sources, and each candidate links back to its source, observation time and supporting quotes. Analysts can review claims and mandate dimensions, compare companies, maintain shortlists and prepare outreach for manual review.
 
-Live workspace: [Scout](https://scout-demo-umber.vercel.app/). Public source: [nandan-s-r/scout](https://github.com/nandan-s-r/scout).
+Live workspace: [Scout](https://scout-247vc.vercel.app/). Public source: [nandan-s-r/scout](https://github.com/nandan-s-r/scout).
 
-Team members can [create an account](https://scout-demo-umber.vercel.app/#/join) with their **@247vc.in** work email and a password. Confirm the email, then sign in: verified colleagues join the 247VC workspace as analysts automatically. Personal provider keys can be added in **API keys**. Public source access does not grant access to research data or workspace accounts.
+Team members can [create an account](https://scout-247vc.vercel.app/#/join) with their **@247vc.in** work email and a password. Confirm the email, then sign in: verified colleagues join the 247VC workspace as analysts automatically. Personal provider keys can be added in **API keys**. Public source access does not grant access to research data or workspace accounts.
 
 ## Run Scout locally
 
@@ -143,7 +143,7 @@ Limits reset at 00:00 UTC and count attempts: Groq counts jobs (possibly multipl
 
 **Team** appears under Manage for workspace administrators. Enter a colleague’s work email, choose Analyst or Viewer, and create a private invitation link. Copy it and share it directly with that colleague. Scout generates no invitation email and stores no setup token in the invitation table. Open the hosted Scout site when creating links for colleagues on other computers; localhost links work only on the computer running Scout.
 
-For normal team onboarding, share `https://scout-demo-umber.vercel.app/#/join`. Teammates enter their @247vc.in email and a password of at least 12 characters, confirm the email, and sign in. The server checks the verified Auth email against the private workspace-domain policy before adding an analyst membership. Client-supplied identity/role claims are not trusted; existing roles and revoked memberships are preserved. Other email domains do not auto-join.
+For normal team onboarding, share `https://scout-247vc.vercel.app/#/join`. Teammates enter their @247vc.in email and a password of at least 12 characters, confirm the email, and sign in. The server checks the verified Auth email against the private workspace-domain policy before adding an analyst membership. Client-supplied identity/role claims are not trusted; existing roles and revoked memberships are preserved. Other email domains do not auto-join.
 
 Optional direct invitations still work for separately approved colleagues: they open the link and choose their password. Supabase verifies the one-time token before changing the password. Invitations expire after one hour and can be revoked while pending. Existing users keep their own credentials.
 
