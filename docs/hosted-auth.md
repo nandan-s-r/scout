@@ -9,7 +9,7 @@ In the Supabase project **Scout 247VC** (`lqcifuaqobjoimipccdq`), owned by the *
 
 Retain any separately approved development URLs. A localhost address must not be the hosted project's default Site URL. Keep email confirmation enabled.
 
-Team delivery requires a configured SMTP sender. Supabase's default email service only delivers to Supabase organization members. Use the firm's approved email service; Google Workspace SMTP requires an App Password when the account's administrator permits it. Never use the ordinary Google password. The current intended sender is `nandan@247vc.in`.
+Team delivery requires a configured SMTP sender. Supabase's default email service has recipient and sending limits. Use an approved email service; Google SMTP requires an App Password when the account permits it. The SMTP username and From address must match the Google account that generated the App Password. Never use the ordinary Google password. Keep the sender credential outside the repository.
 
 After moving an existing workspace without transferring passwords, its administrator must use **Forgot password** to choose a new Scout password through the verified mailbox. Existing research IDs and workspace roles can be preserved without copying Auth passwords, sessions, provider secrets, or worker credentials.
 
