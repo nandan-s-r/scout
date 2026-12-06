@@ -348,10 +348,6 @@ function App() {
     setInviteToken(null);
     setWelcome(false);
   }
-  function startSetup(token: SetupToken) {
-    setInviteToken(token); setNeedsPassword(true); setWelcome(false);
-    history.replaceState(null, "", `#/join?token_hash=${encodeURIComponent(token.token)}&type=${token.type}`);
-  }
   const showIntro = !introDone && !passwordLink && inviteToken?.type !== "recovery" &&
     !(needsPassword && !inviteToken) && (!session || welcome || landingEntry || Boolean(inviteToken));
   return showIntro && (session !== undefined || welcome || landingEntry || Boolean(inviteToken)) ? (
@@ -363,7 +359,7 @@ function App() {
   ) : session && !welcome ? (
     <Membership key={session.user.id} session={session} />
   ) : (
-    <Login session={session} setup={startSetup} />
+    <Login session={session} />
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

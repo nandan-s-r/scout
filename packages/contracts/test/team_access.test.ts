@@ -2,9 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { handleTeamAccess } from "../../../supabase/functions/team-access/handler.ts";
 import { setupTokenFromLink } from "../../../apps/web/src/auth-links.ts";
+import { teamSignupEmail } from "../../../apps/web/src/team-signup.ts";
 const user = "11111111-1111-4111-8111-111111111111", workspace = "22222222-2222-4222-8222-222222222222";
 const request = (body: unknown) => new Request("https://scout.test", { method: "POST", headers: { authorization: "Bearer valid-user", "x-workspace-id": workspace }, body: JSON.stringify(body) });
 const input = { op: "invite", email: "colleague@example.com", role: "analyst", request_id: workspace };
+
+test("company signup accepts only exact 247VC work email addresses", () => {
+  assert.equal(teamSignupEmail("  Analyst@247VC.IN "), "analyst@247vc.in");
+  assert.equal(teamSignupEmail("analyst+research@247vc.in"), "analyst+research@247vc.in");
+  for (const email of ["analyst@gmail.com", "analyst@247vc.in.attacker.test", "analyst@sub.247vc.in", "a@b@247vc.in", "@247vc.in", "a b@247vc.in", "a".repeat(250)+"@247vc.in"]) {
+    assert.throws(() => teamSignupEmail(email), /work email/);
+  }
+});
 
 test("team access authenticates before reading invite data", async () => {
   const response = await handleTeamAccess(request(input), { user: async () => null, rpc: async () => assert.fail(), invite: async () => assert.fail() });

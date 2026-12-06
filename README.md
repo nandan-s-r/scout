@@ -4,7 +4,7 @@ Scout is 247VC’s private research workspace for India-first, early-stage deep-
 
 Live workspace: [Scout](https://scout-demo-umber.vercel.app/). Public source: [nandan-s-r/scout](https://github.com/nandan-s-r/scout).
 
-Team members sign in with their work email. New members need an administrator's invitation: open the setup link, set a password, and join the workspace. Personal provider keys can be added in **API keys**. Public source access does not grant access to research data or workspace accounts.
+Team members can [create an account](https://scout-demo-umber.vercel.app/#/join) with their **@247vc.in** work email and a password. Confirm the email, then sign in: verified colleagues join the 247VC workspace as analysts automatically. Personal provider keys can be added in **API keys**. Public source access does not grant access to research data or workspace accounts.
 
 ## Run Scout locally
 
@@ -139,12 +139,14 @@ The Windows launcher enables `SCOUT_PERSONAL_KEYS_ENABLED=1`. Other worker insta
 Limits reset at 00:00 UTC and count attempts: Groq counts jobs (possibly multiple bounded extraction calls), Tavily counts a search-job attempt plus each personal page extraction, Firecrawl counts personal page scrapes, Gemini counts queued personal reviews including cancelled/failed attempts. Existing workspace/job budgets still apply. Disconnect deletes the Vault secret but cannot cancel a provider request already running. API-key setup does not automatically make a paid provider request.
 
 
-### Team invitations and password setup
+### Team signup and password setup
 
 **Team** appears under Manage for workspace administrators. Enter a colleague’s work email, choose Analyst or Viewer, and create a private invitation link. Copy it and share it directly with that colleague. Scout generates no invitation email and stores no setup token in the invitation table. Open the hosted Scout site when creating links for colleagues on other computers; localhost links work only on the computer running Scout.
 
-New colleagues open the link (or paste it under **Set up access** on the welcome page), choose a password of at least 12 characters, and enter Scout. Supabase verifies the one-time invite token before changing the password. Workspace membership is granted only after authenticated acceptance by the exact invited, verified email and user ID. Existing verified Scout users receive a join link and sign in using their own password; administrators never receive their recovery/login tokens. Invitations expire after one hour, have a 20-per-workspace UTC-day issue limit, and can be revoked while pending. Replacing a pending invitation revokes its previous workspace invitation. Accepted memberships are not downgraded by invitation replay.
+For normal team onboarding, share `https://scout-demo-umber.vercel.app/#/join`. Teammates enter their @247vc.in email and a password of at least 12 characters, confirm the email, and sign in. The server checks the verified Auth email against the private workspace-domain policy before adding an analyst membership. Client-supplied identity/role claims are not trusted; existing roles and revoked memberships are preserved. Other email domains do not auto-join.
 
-The first page also supports sign-in and email password recovery, with show/hide password controls. Recovery email delivery and redirect destinations depend on the Supabase Auth mail and URL configuration; configure the hosted Scout URL in Auth before using recovery with your team. New-user invitation links use a token hash in the URL fragment and verify directly in Scout, so their setup flow does not depend on SMTP or a redirect allowlist. Keep open signup disabled for this private workspace.
+Optional direct invitations still work for separately approved colleagues: they open the link and choose their password. Supabase verifies the one-time token before changing the password. Invitations expire after one hour and can be revoked while pending. Existing users keep their own credentials.
+
+The first page also supports sign-in and email password recovery, with show/hide password controls. Company signup requires email confirmation to remain enabled, a working Supabase Auth mail provider, and the hosted Scout URL in Auth's redirect allowlist. Normal signup sends a confirmation email; optional direct invitation links verify token hashes inside Scout.
 
 The welcome page (`#/welcome`) can be previewed while signed in using **Team → View welcome page**. Its React Bits Aurora, orbit animation, scan sweep, signal bars and Animate UI actions respect the shared animation toggle and system reduced-motion preference. Form contents survive a motion toggle.
