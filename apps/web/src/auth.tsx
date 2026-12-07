@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ArrowUpRight, Check, Crosshair, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Crosshair, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { configured, db, link, useAction } from "./data";
 import { Brand, Feedback } from "./ui";
 import { ActionButton, RevealText } from "./animated-ui";
@@ -30,11 +30,11 @@ function PasswordField({ name, label, confirm = false, creating = false }: { nam
 }
 export function Login({ session }: { session?: Session | null }) {
   const [mode, setMode] = useState<"signin" | "setup" | "recovery">(location.hash.startsWith("#/join") ? "setup" : "signin");
-  return <AuthLayout><div className="auth-form-heading"><div className="eyebrow">THE SCOUT WORKSPACE</div><h1>{mode === "signin" ? <>Good to have<br />you back.</> : mode === "setup" ? <>Join your team.</> : <>Let’s get<br />you back in.</>}</h1><p>{mode === "signin" ? "Sign in. Pick up the next signal." : mode === "setup" ? "Create your account with your @247vc.in work email." : "We’ll send password recovery instructions to your work email."}</p></div>
+  return <AuthLayout><div className="auth-form-heading"><div className="eyebrow">THE SCOUT WORKSPACE</div><h1>{mode === "signin" ? <>Good to have<br />you back.</> : mode === "setup" ? <>Join your team.</> : <>Let’s get<br />you back in.</>}</h1><p>{mode === "signin" ? "Sign in. Pick up the next signal." : mode === "setup" ? "Create your account with your @247vc.in work email." : "Your administrator can help you reset your Scout password."}</p></div>
     {session && <p className="auth-session">Signed in as {session.user.email}. <a href={link("desk")}>Continue to workspace <ArrowUpRight size={12} /></a></p>}
     <div className="auth-tabs" role="tablist" aria-label="Workspace access"><button role="tab" id="signin-tab" aria-selected={mode !== "setup"} aria-controls="auth-form-panel" onClick={() => setMode("signin")}>Sign in</button><button role="tab" id="setup-tab" aria-selected={mode === "setup"} aria-controls="auth-form-panel" onClick={() => setMode("setup")}>Create account</button></div>
     <div id="auth-form-panel" role="tabpanel" aria-labelledby={mode === "setup" ? "setup-tab" : "signin-tab"} className="auth-form-panel" key={mode}>
-      {mode === "signin" ? <SignIn recover={() => setMode("recovery")} /> : mode === "setup" ? <JoinTeam back={() => setMode("signin")} /> : <Recover back={() => setMode("signin")} />}
+      {mode === "signin" ? <SignIn recover={() => setMode("recovery")} /> : mode === "setup" ? <JoinTeam /> : <Recover back={() => setMode("signin")} />}
     </div>
   </AuthLayout>;
 }
@@ -50,41 +50,27 @@ function SignIn({ recover }: { recover: () => void }) {
     <p className="auth-helper">New to Scout? Choose <strong>Create account</strong> above.</p>
   </form>;
 }
-function JoinTeam({ back }: { back: () => void }) {
+function JoinTeam() {
   const action = useAction();
-  const [email, setEmail] = useState<string | null>(null);
-  const redirect = new URL("/", location.origin).href;
-  if (email) return <div className="auth-form" role="status">
-    <div className="auth-invite-note"><Mail size={19} aria-hidden="true" /><p><strong>Check your email.</strong><span>Open the confirmation email sent to {email}, then sign in to Scout.</span></p></div>
-    <Feedback {...action} />
-    <ActionButton className="primary wide" onClick={back}>Back to sign in <ArrowUpRight size={17} aria-hidden="true" /></ActionButton>
-    <button type="button" className="auth-text-button" disabled={action.busy} onClick={() => void action.run(async () => { const { error } = await db.auth.resend({ type: "signup", email, options: { emailRedirectTo: redirect } }); if (error) throw error; }, "Confirmation email sent. Check your inbox and spam folder.")}>Resend confirmation email</button>
-    <p className="auth-helper">Already have an account? Sign in with your existing password.</p>
-  </div>;
   return <form className="auth-form" onSubmit={event => { event.preventDefault(); const form = event.currentTarget, data = new FormData(form);
     void action.run(async () => {
       const address = teamSignupEmail(String(data.get("email") || "")), password = String(data.get("password") || "");
       if (password.length < 12) throw Error("Use at least 12 characters for your password.");
-      const { data: result, error } = await db.auth.signUp({ email: address, password, options: { emailRedirectTo: redirect } });
+      const { data: result, error } = await db.auth.signUp({ email: address, password });
       if (error) throw error;
       form.reset();
-      if (result.session) location.hash = link("desk"); else setEmail(address);
+      if (!result.session) throw Error("An account may already exist for this address. Use Sign in, or ask your administrator to reset its password.");
+      location.hash = link("desk");
     }); }}>
     <label>Work email<input name="email" type="email" autoComplete="username" spellCheck={false} required maxLength={254} placeholder="you@247vc.in" /></label>
     <PasswordField name="password" label="Password" creating />
     <Feedback {...action} error={action.error || (!configured ? "Scout’s connection is not configured yet." : "")} />
     <ActionButton className="primary wide" disabled={action.busy || !configured}>{action.busy ? "Creating account…" : "Create account"}<ArrowUpRight size={17} aria-hidden="true" /></ActionButton>
-    <p className="auth-helper">Verify your work email once. Then you’re ready to use Scout.</p>
+    <p className="auth-helper">Use your @247vc.in work email and choose a password. You can enter Scout immediately; no verification email is needed.</p>
   </form>;
 }
 function Recover({ back }: { back: () => void }) {
-  const action = useAction();
-  return <form className="auth-form" onSubmit={event => { event.preventDefault(); const email = String(new FormData(event.currentTarget).get("email")).trim();
-    void action.run(async () => { const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: new URL("/", location.origin).href }); if (error) throw error; }, "If this address has a Scout account, check its inbox for a recovery link."); }}>
-    <label>Work email<input name="email" required type="email" autoComplete="username" maxLength={254} placeholder="you@247vc.in" /></label>
-    <Feedback {...action} /><ActionButton className="primary wide" disabled={action.busy || !configured}>{action.busy ? "Requesting…" : "Send recovery link"}<ArrowUpRight size={17} /></ActionButton>
-    <button type="button" className="auth-text-button" onClick={back}>Back to sign in</button>
-  </form>;
+  return <div className="auth-form"><p>Ask your Scout administrator to reset your password. You do not need an email verification link.</p><button type="button" className="auth-text-button" onClick={back}>Back to sign in</button></div>;
 }
 export function SetPassword({ session, token, finish }: { session: Session | null; token?: SetupToken | null; finish: () => void }) {
   const action = useAction(), verified = useRef(false);

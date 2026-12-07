@@ -338,7 +338,8 @@ function App() {
         callback = false;
       }
       if (event === "SIGNED_OUT") setNeedsPassword(false);
-      set(s);
+      if (s?.user.is_anonymous) { queueMicrotask(() => { void db.auth.signOut(); }); set(null); }
+      else set(s);
     });
     return () => data.subscription.unsubscribe();
   }, []);
