@@ -66,7 +66,6 @@ export function Desk({ ctx }: { ctx: Context }) {
     () =>
       Promise.all([
         count(ctx, "companies"),
-        count(ctx, "research_jobs"),
         count(ctx, "source_snapshots"),
       ]),
     [ctx.workspace],
@@ -111,7 +110,7 @@ export function Desk({ ctx }: { ctx: Context }) {
         <Load state={stats}>
           {(values) =>
             values.map((v, i) => {
-              const Icon = [Layers3, ListChecks, Database][i];
+              const Icon = [Layers3, Database][i];
               return (
                 <div className="metric" key={i}>
                   <span className="metric-icon">
@@ -122,7 +121,6 @@ export function Desk({ ctx }: { ctx: Context }) {
                       {
                         [
                           "Companies tracked",
-                          "Research jobs",
                           "Source snapshots",
                         ][i]
                       }

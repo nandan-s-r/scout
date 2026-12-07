@@ -91,7 +91,7 @@ input[type="checkbox"] { accent-color: #6a8053; }
 .emblem-target { color: #c8d9ad; display: grid; place-items: center; height: 118px; }
 .emblem-caption { color: #dae5c6; font-size: 17px; font-weight: 450; letter-spacing: -.03em; margin-top: 0; }
 .emblem-tags { display: flex; justify-content: center; gap: 13px; margin-top: auto; color: #a2b48a; font: 6px var(--mono); letter-spacing: .08em; }
-.desk-metrics { border-top: 1px solid #dedfd5; border-bottom: 1px solid #dedfd5; background: none; gap: 0; border-radius: 0; padding: 15px 0; margin: 0 0 25px; }
+.desk-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid #dedfd5; border-bottom: 1px solid #dedfd5; background: none; gap: 0; border-radius: 0; padding: 15px 0; margin: 0 0 25px; }
 .desk-metrics .metric { padding: 0 22px; gap: 12px; min-width: 0; }
 .desk-metrics .metric:first-child { padding-left: 0; }
 .desk-metrics .metric + .metric { border-left: 1px solid #e0e3d8; }
